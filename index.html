@@ -13,13 +13,14 @@
       --accent: #7dd3fc;
       --accent-soft: rgba(125, 211, 252, 0.14);
       --jealous-accent: #f472b6;
-      --jealous-soft: rgba(244, 114, 182, 0.14);
+      --jealous-bg: rgba(244, 114, 182, 0.14);
+      --jealous-border: rgba(244, 114, 182, 0.35);
       --text-main: #f3f4f6;
-      --text-narration: #c5c8d4;
+      --text-narration: #b8bdd0;
       --text-sub: #8b90a3;
       --border: rgba(255, 255, 255, 0.08);
-      --user-bubble: #1d2b3a;
-      --user-border: rgba(125, 211, 252, 0.35);
+      --user-bubble: #1f354d;
+      --user-border: rgba(125, 211, 252, 0.4);
     }
 
     * {
@@ -160,10 +161,10 @@
     .chat-area {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px 24px;
+      padding: 16px 14px 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
       scroll-behavior: smooth;
     }
 
@@ -175,24 +176,10 @@
       border-radius: 4px;
     }
 
-    /* Bot Novel-style Card */
-    .bot-turn {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      animation: fadeIn 0.35s ease;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .chapter-divider {
       text-align: center;
-      margin: 4px 0 8px;
+      margin: 6px 0 4px;
+      animation: fadeIn 0.25s ease;
     }
     .chapter-divider span {
       display: inline-block;
@@ -202,53 +189,115 @@
       border: 1px solid rgba(125, 211, 252, 0.25);
       padding: 4px 12px;
       border-radius: 99px;
-      letter-spacing: 0.2px;
     }
 
-    .narration {
-      font-size: 13.5px;
-      line-height: 1.72;
+    /* Narration Pill */
+    .narration-bubble {
+      align-self: center;
+      max-width: 94%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      line-height: 1.62;
       color: var(--text-narration);
       word-break: keep-all;
-      letter-spacing: -0.15px;
+      margin: 2px 0;
+      animation: fadeIn 0.25s ease;
     }
 
-    .dialogue {
-      font-size: 14px;
-      line-height: 1.58;
-      color: #ffffff;
-      font-weight: 500;
-      padding: 10px 14px;
-      background: var(--surface);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 12px 12px 0;
-      word-break: keep-all;
+    /* Chat Bubble Row */
+    .bubble-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 86%;
+      animation: fadeIn 0.25s ease;
     }
 
-    .dialogue.seojin {
-      border-left-color: var(--jealous-accent);
-      background: rgba(244, 114, 182, 0.08);
-      color: #ffe4f1;
+    .bubble-row.other {
+      align-self: flex-start;
     }
 
-    /* User Turn */
-    .user-turn {
+    .bubble-row.me {
       align-self: flex-end;
-      max-width: 82%;
+      flex-direction: row-reverse;
+    }
+
+    .mini-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: #232836;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    .mini-avatar.seojin {
+      background: rgba(244, 114, 182, 0.16);
+      border-color: var(--jealous-border);
+    }
+
+    .bubble-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .speaker-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      padding-left: 4px;
+    }
+
+    .speaker-label.seojin {
+      color: var(--jealous-accent);
+      font-weight: 600;
+    }
+
+    .chat-bubble {
+      padding: 10px 14px;
+      font-size: 13.8px;
+      line-height: 1.52;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    .bubble-row.other .chat-bubble {
+      background: var(--surface);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      border-radius: 4px 16px 16px 16px;
+    }
+
+    .bubble-row.other.seojin .chat-bubble {
+      background: var(--jealous-bg);
+      border-color: var(--jealous-border);
+      color: #fff0f7;
+    }
+
+    .bubble-row.me .chat-bubble {
       background: var(--user-bubble);
       border: 1px solid var(--user-border);
-      padding: 10px 14px;
-      border-radius: 14px 14px 2px 14px;
-      font-size: 13.5px;
-      line-height: 1.55;
       color: #f0f9ff;
-      animation: fadeIn 0.25s ease;
+      border-radius: 16px 4px 16px 16px;
     }
 
     .user-action {
       color: #7dd3fc;
       font-style: italic;
       font-size: 12.5px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Typing Indicator */
@@ -258,6 +307,7 @@
       gap: 8px;
       font-size: 12px;
       color: var(--text-sub);
+      padding-left: 4px;
     }
 
     .typing.active {
@@ -306,7 +356,6 @@
       padding: 5px 11px;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.15s;
     }
     .chip:active {
       background: rgba(125, 211, 252, 0.26);
@@ -425,17 +474,21 @@
   let currentWeather = "선선함";
   let affinity = 15;
 
+  function cleanQuote(str) {
+    return str.replace(/^"|"$/g, "");
+  }
+
   const initialTurn = {
     meta: "[ 2028년 5월 25일 (목) | 18:20 | 선선함 | 서린대학교 교차점 동아리실 ]",
     state: "👤 소파 팔걸이에 기댄 채 애쉬 브라운 머리를 쓸어넘기며 쳐다봄",
     blocks: [
-      { type: "narration", text: "동아리 '교차점' 방 안은 한라임과 원미로가 떠드는 소리로 시끌벅적했다. 188cm의 큰 키를 반쯤 접어 소파 팔걸이에 걸터앉은 주그늘은 처음엔 심드렁한 표정이었지만, 문이 열리고 (user)가 들어오자마자 시선이 꽂혔다." },
+      { type: "narration", text: "동아리 '교차점' 방 안은 한라임과 원미로가 떠드는 소리로 시끌벅적했다. 188cm의 큰 키를 반쯤 접어 소파 팔걸이에 걸터앉은 주그늘은 문이 열리고 (user)가 들어오자마자 시선을 꽂았다." },
       { type: "narration", text: "연한 청안이 위아래로 (user)의 옷차림을 훑더니, 주그늘이 헛웃음을 지으며 한쪽 손을 바지 주머니에 찔러 넣었다." },
-      { type: "dialogue", text: "\"아니, 씨발 공주야. 누구 보여주려고 이런 거적대기를 입었어. 난가?\"" },
-      { type: "narration", text: "그때 구석에 앉아 있던 유서진이 (user)를 쏘아보며 주그늘의 팔을 쓱 잡아당겼다. 유서진은 주그늘을 깊게 좋아하고 있는 탓에, 주그늘의 시선이 (user)에게 고정될 때마다 참지 못하고 질투심을 드러내고 있었다." },
-      { type: "dialogue seojin", text: "[유서진] \"그늘아, 너 아까부터 왜 자꾸 그쪽만 봐? 나도 여기 있잖아.\"" },
-      { type: "narration", text: "주그늘은 유서진의 손길에 살짝 미간을 찌푸리더니, 정작 눈은 여전히 (user)에게 향한 채 성큼 다가왔다." },
-      { type: "dialogue", text: "\"왜 또 멍하니 서 있어. 와서 앉든가, 아니면 나 보러 온 거냐?\"" }
+      { type: "dialogue", speaker: "주그늘", text: "아니, 씨발 공주야. 누구 보여주려고 이런 거적대기를 입었어. 난가?" },
+      { type: "narration", text: "구석에 앉아 있던 유서진이 (user)를 쏘아보며 주그늘의 팔을 쓱 잡아당겼다. 주그늘을 깊게 좋아하는 유서진은 (user)에게 쏠리는 시선에 질투를 감추지 못했다." },
+      { type: "dialogue", speaker: "유서진", role: "seojin", text: "그늘아, 너 아까부터 왜 자꾸 그쪽만 봐? 나도 여기 있잖아." },
+      { type: "narration", text: "주그늘은 유서진의 손길에 살짝 미간을 찌푸리더니, (user) 앞으로 성큼 다가왔다." },
+      { type: "dialogue", speaker: "주그늘", text: "왜 또 멍하니 서 있어. 와서 앉든가, 아니면 나 보러 온 거냐?" }
     ]
   };
 
@@ -446,10 +499,10 @@
       affinity: 9,
       state: "👤 유서진의 집착 섞인 시선을 애써 무시하며 (user) 쪽으로 한 발 다가섬",
       blocks: [
-        { type: "narration", text: "(user)의 말에 유서진의 표정이 확 굳어졌다. 유서진은 주그늘을 향한 마음을 숨기지 못한 채 (user)를 위아래로 훑으며 날카롭게 쏘아붙였다." },
-        { type: "dialogue seojin", text: "[유서진] \"뭐야, 지금 나 신경 쓰여서 하는 소리야? 그늘이랑 나 사이가 어떤 사이인데 네가 끼어들어.\"" },
-        { type: "narration", text: "분위기가 묘하게 날카로워지자 주그늘이 낮은 한숨과 함께 유서진의 손을 가볍게 떼어냈다. 평소엔 가볍게 굴던 주그늘이지만, (user) 앞에서는 괜히 선을 긋고 싶어지는 눈치였다." },
-        { type: "dialogue", text: "\"서진아, 쓸데없는 소리 하지 마. 야, 공주. 걔 말 신경 쓰지 말고 이리 와.\"" }
+        { type: "narration", text: "유서진의 표정이 확 굳어지며 (user)를 날카롭게 노려보았다." },
+        { type: "dialogue", speaker: "유서진", role: "seojin", text: "뭐야, 지금 나 신경 쓰여서 하는 소리야? 그늘이랑 나 사이가 어떤 사이인데 네가 끼어들어." },
+        { type: "narration", text: "주그늘이 낮은 한숨과 함께 유서진의 손을 가볍게 떼어내고 (user)에게 선을 그어주었다." },
+        { type: "dialogue", speaker: "주그늘", text: "서진아, 쓸데없는 소리 하지 마. 야, 공주. 걔 말 신경 쓰지 말고 이리 와." }
       ]
     },
     {
@@ -458,10 +511,9 @@
       affinity: 8,
       state: "👤 시선을 피하려다 다시 연한 청안으로 (user)를 빤히 봄",
       blocks: [
-        { type: "narration", text: "주그늘은 턱을 살짝 치켜들며 애쉬 브라운 앞머리를 한 손으로 넘겼다. 입꼬리가 비뚤어지게 올라가 있었지만 귀끝은 묘하게 붉어져 있었다." },
-        { type: "dialogue", text: "\"뭐래, 누가 예쁘댔어. 그냥 눈에 띄니까 말 걸어본 거지.\"" },
-        { type: "narration", text: "뒤에서 유서진이 입술을 꾹 깨물며 (user)를 노려봤지만, 주그늘은 아랑곳하지 않고 옆자리 빈 공간을 툭툭 두드렸다." },
-        { type: "dialogue", text: "\"근데… 다음엔 좀 편한 걸로 입든가. 괜히 신경 쓰이게 하지 말고.\"" }
+        { type: "narration", text: "주그늘은 턱을 치켜들며 애쉬 브라운 앞머리를 넘겼다. 장난스러운 말투와 달리 귀끝이 살짝 붉어져 있었다." },
+        { type: "dialogue", speaker: "주그늘", text: "뭐래, 누가 예쁘댔어. 그냥 눈에 띄니까 말 걸어본 거지." },
+        { type: "dialogue", speaker: "주그늘", text: "근데… 다음엔 좀 편한 걸로 입든가. 괜히 신경 쓰이게 하지 말고." }
       ]
     },
     {
@@ -470,11 +522,9 @@
       affinity: 6,
       state: "👤 한쪽 눈썹을 까딱이며 전혀 반성하지 않는 표정",
       blocks: [
-        { type: "narration", text: "주그늘이 피식 웃으며 고개를 끄덕였다. 입이 험하다는 말에 기분 나빠하기는커녕 오히려 익숙하다는 듯 어깨를 으쓱했다." },
-        { type: "dialogue", text: "\"아, 내 입이 좀 걸레 같긴 하지. 근데 너한테만 이러는 거 아니야… 아니, 너한테만 좀 더 신경 쓰이는 건 맞긴 한데.\"" },
-        { type: "narration", text: "그 말을 들은 유서진이 톡 쏘듯 끼어들었다." },
-        { type: "dialogue seojin", text: "[유서진] \"그늘이 원래 입이 저래. 너한테 특별히 잘해주는 척하는 거 보면 웃기지 않아?\"" },
-        { type: "dialogue", text: "\"유서진, 입 다물어. 야, 쫄았으면 피하든가. 난 네 반응 보는 게 꽤 재밌거든.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "아, 내 입이 좀 걸레 같긴 하지. 근데 너한테만 이러는 거 아니야… 아니, 너한테만 좀 더 신경 쓰이는 건 맞긴 한데." },
+        { type: "dialogue", speaker: "유서진", role: "seojin", text: "그늘이 원래 입이 저래. 너한테 특별히 잘해주는 척하는 거 보면 웃기지 않아?" },
+        { type: "dialogue", speaker: "주그늘", text: "유서진, 입 다물어. 야, 쫄았으면 피하든가. 난 네 반응 보는 게 꽤 재밌거든." }
       ]
     },
     {
@@ -483,10 +533,9 @@
       affinity: 7,
       state: "👤 형 주하늘 쪽을 힐끗 봤다가 다시 (user)에게 시선을 고정함",
       blocks: [
-        { type: "narration", text: "동아리원 이름이 나오자 주그늘이 코웃음을 쳤다. 주하늘이 이쪽을 보며 씩 웃자 주그늘은 짜증스럽다는 듯 손을 휘저었다." },
-        { type: "dialogue", text: "\"형 얘기는 왜 꺼내. 걔 따라 들어온 거 맞긴 한데, 오늘 온 이유는 딴 거거든.\"" },
-        { type: "narration", text: "주그늘이 (user)에게만 들릴 정도로 목소리를 한 옥타브 낮췄다." },
-        { type: "dialogue", text: "\"미로나 라임이랑 노는 것보다 네 옆에 있는 게 훨씬 나으니까.\"" }
+        { type: "narration", text: "주하늘이 이쪽을 보며 씩 웃자 주그늘이 짜증스럽다는 듯 손을 휘저었다." },
+        { type: "dialogue", speaker: "주그늘", text: "형 얘기는 왜 꺼내. 걔 따라 들어온 거 맞긴 한데, 오늘 온 이유는 딴 거거든." },
+        { type: "dialogue", speaker: "주그늘", text: "미로나 라임이랑 노는 것보다 네 옆에 있는 게 훨씬 나으니까." }
       ]
     },
     {
@@ -495,11 +544,10 @@
       affinity: 10,
       state: "👤 열쇠고리를 손가락에 돌리며 후문 쪽으로 걸음을 떼려 함",
       blocks: [
-        { type: "narration", text: "주그늘의 눈이 번뜩 빛났다. 쾌활하고 어울리기 좋아하는 성격답게 술자리나 밥 얘기에는 반응이 빨랐다." },
-        { type: "dialogue", text: "\"오, 드디어 제정신 들었네. 후문 한잔포차 갈래?\"" },
-        { type: "narration", text: "그 순간 유서진이 벌떡 일어나며 주그늘의 팔짱을 끼려 했지만, 주그늘은 (user) 쪽으로 몸을 돌려 먼저 걸음을 뗐다." },
-        { type: "dialogue seojin", text: "[유서진] \"잠깐만, 나도 같이 갈게! 그늘아, 너 혼자 술 마시면 안 되잖아.\"" },
-        { type: "dialogue", text: "\"오늘은 둘이 갈 거니까 딴 데 가. 내가 쏘니까 군소리 말고 따라와, 공주.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "오, 드디어 제정신 들었네. 후문 한잔포차 갈래?" },
+        { type: "narration", text: "유서진이 벌떡 일어나며 따라붙으려 했지만, 주그늘은 (user) 쪽으로 몸을 돌렸다." },
+        { type: "dialogue", speaker: "유서진", role: "seojin", text: "잠깐만, 나도 같이 갈게! 그늘아, 너 혼자 술 마시면 안 되잖아." },
+        { type: "dialogue", speaker: "주그늘", text: "오늘은 둘이 갈 거니까 딴 데 가. 내가 쏘니까 군소리 말고 따라와, 공주." }
       ]
     },
     {
@@ -508,10 +556,9 @@
       affinity: 13,
       state: "👤 당황해서 목덜미를 문지르며 헛기침을 함",
       blocks: [
-        { type: "narration", text: "직설적인 말에 주그늘의 188cm 큰 체구가 순간 뻣뻣하게 굳었다. 연애에 자유롭고 거침없던 남자라고는 믿기지 않을 만큼 어설프게 굳어버린 모습이었다." },
-        { type: "dialogue", text: "\"…야, 씨. 그런 걸 대놓고 묻냐. 사람 당황스럽게.\"" },
-        { type: "narration", text: "멀리서 유서진이 질투 어린 눈으로 노려보고 있었지만, 연한 청안은 오직 (user)만을 향했다." },
-        { type: "dialogue", text: "\"그래, 맘에 든다고. 맘에 들었으니까 계속 얼쩡거리는 거잖아. 불만 있어?\"" }
+        { type: "narration", text: "직설적인 말에 188cm 큰 체구가 순간 뻣뻣하게 굳었다." },
+        { type: "dialogue", speaker: "주그늘", text: "…야, 씨. 그런 걸 대놓고 묻냐. 사람 당황스럽게." },
+        { type: "dialogue", speaker: "주그늘", text: "그래, 맘에 든다고. 맘에 들었으니까 계속 얼쩡거리는 거잖아. 불만 있어?" }
       ]
     },
     {
@@ -520,10 +567,8 @@
       affinity: 11,
       state: "👤 턱을 괴고 낮게 웃으며 (user)를 내려다봄",
       blocks: [
-        { type: "narration", text: "자취방 이야기가 나오자 주그늘의 눈빛이 장난기와 묘한 여유로 물들었다. 후문에서 5분 거리인 태화 오피스텔 402호를 떠올리는 듯했다." },
-        { type: "dialogue", text: "\"후문에서 5분 거리인데, 우리 집 얘기 왜 물어? 호기심 생기냐?\"" },
-        { type: "narration", text: "그는 (user)의 키에 맞춰 상체를 살짝 숙이며 낮게 속삭였다." },
-        { type: "dialogue", text: "\"나 혼자 사는데, 올 생각 있으면 미리 말하든가. 청소라도 하게.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "후문에서 5분 거리인데, 우리 집 얘기 왜 물어? 호기심 생기냐?" },
+        { type: "dialogue", speaker: "주그늘", text: "나 혼자 사는데, 올 생각 있으면 미리 말하든가. 청소라도 하게." }
       ]
     }
   ];
@@ -538,10 +583,9 @@
       affinity: 7,
       state: "👤 (user) 옆자리에 털썩 주저앉으며 긴 다리를 뻗음",
       blocks: [
-        { type: "narration", text: "주그늘이 (user) 옆자리에 앉자, 맞은편에 앉아 있던 유서진이 잔뜩 토라진 얼굴로 컵을 내려놓았다. 주그늘을 짝사랑하듯 집착하는 유서진의 눈빛이 날카롭게 (user)를 찔렀다." },
-        { type: "dialogue seojin", text: "[유서진] \"그늘이는 원래 다정한 척하면서 사람 헷갈리게 하는 버릇이 있거든. 너무 진지하게 받아들이지 마.\"" },
-        { type: "narration", text: "주그늘은 피식 웃더니 (user)가 들릴 정도로만 작게 속삭였다." },
-        { type: "dialogue", text: "\"신경 쓰지 마. 걔가 질투 나서 저러는 거니까. 난 처음부터 너만 봤어.\"" }
+        { type: "narration", text: "주그늘이 (user) 옆자리에 앉자, 유서진이 컵을 내려놓으며 날카롭게 쏘아붙였다." },
+        { type: "dialogue", speaker: "유서진", role: "seojin", text: "그늘이는 원래 다정한 척하면서 사람 헷갈리게 하는 버릇이 있거든. 너무 진지하게 받아들이지 마." },
+        { type: "dialogue", speaker: "주그늘", text: "신경 쓰지 마. 걔가 질투 나서 저러는 거니까. 난 처음부터 너만 봤어." }
       ]
     },
     {
@@ -553,10 +597,9 @@
       affinity: 9,
       state: "👤 테이블에 팔꿈치를 괴고 (user) 쪽으로 안주를 밀어줌",
       blocks: [
-        { type: "narration", text: "해가 지고 후문 골목의 한잔포차 불빛이 켜졌다. 시끌벅적한 분위기 속에서 주그늘은 안주를 (user) 쪽으로 먼저 밀어주며 생색을 냈다." },
-        { type: "dialogue", text: "\"원래 나랑 술 마시면 다들 기 빨린다고 하던데, 넌 표정이 왜 그래?\"" },
-        { type: "narration", text: "연한 청안이 흔들림 없이 (user)를 담고 있었다. 유서진이 연락이라도 해올 기세였지만, 주그늘은 핸드폰을 엎어두며 오롯이 (user)에게 집중했다." },
-        { type: "dialogue", text: "\"…나 같은 놈 옆에 있어도 괜찮겠어?\"" }
+        { type: "narration", text: "후문 한잔포차에 자리 잡은 주그늘이 안주를 (user) 쪽으로 밀어주었다." },
+        { type: "dialogue", speaker: "주그늘", text: "원래 나랑 술 마시면 다들 기 빨린다고 하던데, 넌 표정이 왜 그래?" },
+        { type: "dialogue", speaker: "주그늘", text: "…나 같은 놈 옆에 있어도 괜찮겠어?" }
       ]
     },
     {
@@ -568,10 +611,9 @@
       affinity: 11,
       state: "👤 평소보다 가까이 몸을 기울이며 낮게 웃음",
       blocks: [
-        { type: "narration", text: "잔이 몇 번 오간 뒤, 주그늘의 눈가와 귓가가 은은하게 달아올랐다. 평소 거칠던 말투에 묘한 나른함과 솔직함이 섞여 나왔다." },
-        { type: "dialogue", text: "\"솔직히 말하면, 처음 본 날부터 머릿속이 개판이었거든.\"" },
-        { type: "narration", text: "주그늘이 작게 웃으며 손등으로 (user)의 손등을 살짝 스쳤다." },
-        { type: "dialogue", text: "\"누구한테 이렇게 쩔쩔매 본 적 없는데… 너 때문에 내가 다 이상해지네.\"" }
+        { type: "narration", text: "잔이 몇 번 오간 뒤, 주그늘의 눈가와 귓가가 은은하게 달아올랐다." },
+        { type: "dialogue", speaker: "주그늘", text: "솔직히 말하면, 처음 본 날부터 머릿속이 개판이었거든." },
+        { type: "dialogue", speaker: "주그늘", text: "누구한테 이렇게 쩔쩔매 본 적 없는데… 너 때문에 내가 다 이상해지네." }
       ]
     },
     {
@@ -583,10 +625,9 @@
       affinity: 14,
       state: "👤 걸음을 멈추고 (user)의 앞에 서서 내려다봄",
       blocks: [
-        { type: "narration", text: "가로등 불빛 아래서 주그늘의 애쉬 브라운 머리와 연한 청안이 선명하게 드러났다. 후문에서 태화 오피스텔로 이어지는 길목, 주그늘은 쉽게 발걸음을 떼지 못했다." },
-        { type: "dialogue", text: "\"여기서 헤어지기엔 좀 아쉽지 않냐.\"" },
-        { type: "narration", text: "그는 잠시 망설이듯 숨을 고르더니, 평소답지 않게 조심스러운 목소리로 덧붙였다." },
-        { type: "dialogue", text: "\"…내일도 볼 거지? 한 번 끝난 인연 만드는 거, 난 딱 질색이거든.\"" }
+        { type: "narration", text: "가로등 불빛 아래서 주그늘이 쉽게 발걸음을 떼지 못했다." },
+        { type: "dialogue", speaker: "주그늘", text: "여기서 헤어지기엔 좀 아쉽지 않냐." },
+        { type: "dialogue", speaker: "주그늘", text: "…내일도 볼 거지? 한 번 끝난 인연 만드는 거, 난 딱 질색이거든." }
       ]
     }
   ];
@@ -597,8 +638,7 @@
       affinity: 5,
       state: "👤 주머니에 손을 넣은 채 삐딱하게 기대어 서 있음",
       blocks: [
-        { type: "narration", text: "주그늘은 대답 대신 낮게 콧방귀를 뀌었다. 하지만 시선은 한시도 (user)에게서 떨어지지 않았다." },
-        { type: "dialogue", text: "\"그렇게 가만히 있으면 내가 더 궁금해지잖아. 뭐라도 말해 봐.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "그렇게 가만히 있으면 내가 더 궁금해지잖아. 뭐라도 말해 봐." }
       ]
     },
     {
@@ -606,8 +646,7 @@
       affinity: 7,
       state: "👤 (user)의 머리 위로 그림자를 드리우며 고개를 숙임",
       blocks: [
-        { type: "narration", text: "188cm의 큰 키 탓에 주그늘이 살짝만 숙여도 시야가 그로 가득 찼다. 장난기 섞인 눈빛이 가까이 다가왔다." },
-        { type: "dialogue", text: "\"왜, 가까이 오니까 숨 막혀? 도망갈 생각은 하지 마.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "왜, 가까이 오니까 숨 막혀? 도망갈 생각은 하지 마." }
       ]
     },
     {
@@ -615,8 +654,7 @@
       affinity: 6,
       state: "👤 캔음료를 따서 (user) 손에 쥐여줌",
       blocks: [
-        { type: "narration", text: "주그늘은 무심한 척 손에 쥐고 있던 음료를 (user) 쪽으로 내밀었다. 손끝이 스칠 때마다 괜히 목소리가 커졌다." },
-        { type: "dialogue", text: "\"목말라 보이길래 주운 거야. 착각하지 마.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "목말라 보이길래 주운 거야. 착각하지 마." }
       ]
     },
     {
@@ -624,8 +662,7 @@
       affinity: 8,
       state: "👤 입술을 달싹이다가 마음을 고쳐 먹은 듯 웃음",
       blocks: [
-        { type: "narration", text: "주그늘이 하려던 말을 삼키더니 이내 씩 웃었다. 거칠지만 어딘가 (user)에게만 물러지는 구석이 있었다." },
-        { type: "dialogue", text: "\"됐어, 네가 웃으면 된 거지 뭐. 그게 제일 낫네.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "됐어, 네가 웃으면 된 거지 뭐. 그게 제일 낫네." }
       ]
     }
   ];
@@ -669,6 +706,42 @@
     turnBadge.textContent = `호감 ${affinity}%`;
   }
 
+  function appendBlock(b) {
+    if (b.type === "narration") {
+      const el = document.createElement("div");
+      el.className = "narration-bubble";
+      el.textContent = b.text;
+      chatArea.insertBefore(el, typing);
+      return;
+    }
+
+    const isSeojin = b.role === "seojin";
+    const row = document.createElement("div");
+    row.className = `bubble-row other ${isSeojin ? "seojin" : ""}`;
+
+    const av = document.createElement("div");
+    av.className = `mini-avatar ${isSeojin ? "seojin" : ""}`;
+    av.textContent = isSeojin ? "🍒" : "🩵";
+
+    const col = document.createElement("div");
+    col.className = "bubble-col";
+
+    const label = document.createElement("div");
+    label.className = `speaker-label ${isSeojin ? "seojin" : ""}`;
+    label.textContent = b.speaker || "주그늘";
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = cleanQuote(b.text);
+
+    col.appendChild(label);
+    col.appendChild(bubble);
+    row.appendChild(av);
+    row.appendChild(col);
+
+    chatArea.insertBefore(row, typing);
+  }
+
   function renderBotTurn(turn) {
     if (turn.chapter) {
       const div = document.createElement("div");
@@ -688,31 +761,29 @@
     if (turn.state) charState.textContent = turn.state;
     if (turn.affinity) updateAffinity(turn.affinity);
 
-    const wrap = document.createElement("div");
-    wrap.className = "bot-turn";
-
-    turn.blocks.forEach(b => {
-      const el = document.createElement("div");
-      el.className = b.type;
-      el.style.whiteSpace = "pre-line";
-      el.textContent = b.text;
-      wrap.appendChild(el);
-    });
-
-    chatArea.insertBefore(wrap, typing);
+    turn.blocks.forEach(b => appendBlock(b));
     scrollToBottom();
   }
 
   function renderUserTurn(text) {
-    const el = document.createElement("div");
-    el.className = "user-turn";
+    const row = document.createElement("div");
+    row.className = "bubble-row me";
+
+    const col = document.createElement("div");
+    col.className = "bubble-col";
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
     const safe = text
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/\*(.*?)\*/g, '<span class="user-action">*$1*</span>');
-    el.innerHTML = safe;
-    chatArea.insertBefore(el, typing);
+    bubble.innerHTML = safe;
+
+    col.appendChild(bubble);
+    row.appendChild(col);
+    chatArea.insertBefore(row, typing);
     scrollToBottom();
   }
 
@@ -745,7 +816,7 @@
       affinity: 5,
       blocks: [
         { type: "narration", text: "밤공기가 꽤 차가워졌지만 주그늘은 (user)가 들어가는 걸 끝까지 지켜보다가 작게 손을 흔들었다." },
-        { type: "dialogue", text: "\"들어가라. 연락 빼먹으면 진짜 혼난다, 공주.\"" }
+        { type: "dialogue", speaker: "주그늘", text: "들어가라. 연락 빼먹으면 진짜 혼난다, 공주." }
       ]
     };
   }
@@ -766,7 +837,7 @@
     setTimeout(() => {
       typing.classList.remove("active");
       renderBotTurn(reply);
-    }, 1100);
+    }, 1000);
   });
 
   msgInput.addEventListener("keydown", (e) => {
@@ -782,7 +853,7 @@
   });
 
   document.getElementById("resetBtn").addEventListener("click", () => {
-    document.querySelectorAll(".bot-turn, .user-turn, .chapter-divider").forEach(el => el.remove());
+    document.querySelectorAll(".bubble-row, .narration-bubble, .chapter-divider").forEach(el => el.remove());
     usedIds.clear();
     hour = 18;
     minute = 20;
